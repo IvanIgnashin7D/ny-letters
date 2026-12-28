@@ -270,14 +270,26 @@ svg{display:block;width:100%;height:100%;pointer-events:none}
     if (theme.ink) root.style.setProperty('--color-ink', theme.ink);
     if (theme.backdrop) root.style.setProperty('--text-backdrop', theme.backdrop);
 
+    const XLINK = 'http://www.w3.org/1999/xlink';
+
     const envImg = document.getElementById('img-envelope');
     if (envImg && theme.envelope) {
       envImg.setAttribute('href', theme.envelope);
+      envImg.setAttributeNS(XLINK, 'xlink:href', theme.envelope);
     }
+
     const logoImg = document.getElementById('img-logo');
     if (logoImg && theme.logo) {
       logoImg.setAttribute('href', theme.logo);
+      logoImg.setAttributeNS(XLINK, 'xlink:href', theme.logo);
     }
+
+    // Принудительная перерисовка <use href="#art"> для iOS Safari
+    document.querySelectorAll('use[href="#art"]').forEach((u) => {
+      u.setAttribute('href', '');
+      u.setAttribute('href', '#art');
+      u.setAttributeNS(XLINK, 'xlink:href', '#art');
+    });
   }
 
   function buildSheet(cfg) {

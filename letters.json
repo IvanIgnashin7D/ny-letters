@@ -1,0 +1,70 @@
+{
+  "defaultId": "demo",
+  "defaultTheme": "children",
+  "themes": {
+    "admins": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_admins.PNG",
+      "logo": "logo.jpg",
+      "accent": "#951022",
+      "line": "#930f24",
+      "ink": "#442917",
+      "backdrop": "#feefc6"
+    },
+    "adults": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_adults.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    },
+    "children": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_children.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    },
+    "teachers": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_teachers.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    }
+  },
+  "letters": {
+    "k8x2m": {
+      "theme": "children",
+      "salutation": "Дорогая",
+      "name": "Анна",
+      "punctuation": "!",
+      "paragraphs": [
+        "Абзац 1",
+        "Абзац 2",
+        "Абзац 3"
+      ],
+      "signature": "С теплом,\nваш Санта",
+      "bodyFontScale": 1
+    },
+    "6uls0j": {
+      "theme": "adults",
+      "salutation": "Дорогой",
+      "name": "Дмитрий",
+      "punctuation": "!",
+      "paragraphs": [
+        "Абзац 1",
+        "Абзац 2",
+        "Абзац 3"
+      ],
+      "signature": "С теплом,\nваш Санта",
+      "bodyFontScale": 1
+    }
+  }
+}

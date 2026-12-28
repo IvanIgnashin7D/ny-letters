@@ -1,0 +1,56 @@
+{
+  "defaultId": "demo",
+  "defaultTheme": "children",
+  "themes": {
+    "admins": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_admins.PNG",
+      "logo": "logo.jpg",
+      "accent": "#951022",
+      "line": "#930f24",
+      "ink": "#442917",
+      "backdrop": "#feefc6"
+    },
+    "adults": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_adults.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    },
+    "children": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_children.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    },
+    "teachers": {
+      "envelope": "images/letter.jpg",
+      "paper": "images/theme_teachers.PNG",
+      "logo": "logo.jpg",
+      "accent": "#1b4965",
+      "line": "#1b4965",
+      "ink": "#22333b",
+      "backdrop": "transparent"
+    }
+  },
+  "letters": {
+    "demo": {
+      "theme": "children",
+      "salutation": "Дорогой",
+      "name": "Имя",
+      "punctuation": "!",
+      "paragraphs": [
+        "Первый абзац...",
+        "Второй абзац..."
+      ],
+      "signature": "С теплом и верой в чудеса,\nваш Санта-Клаус 🎄",
+      "bodyFontScale": 1
+    }
+  }
+}

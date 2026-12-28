@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1d2">
+<title>Письмо от Санты для Анны · AY-UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+ --screen:100vh; --w:min(100vw,150vh); --h:min(66.6666667vw,100vh);
+ --paper-w:min(100vw,70.707070707vh); --paper-h:min(141.428571429vw,100vh);
+ --ease:cubic-bezier(.42,0,.24,1);
+ --art:url(letter_text3.PNG);
+ --step:translateY(3%) scale(.94);
+
+ /* Настройки оформления текста письма */
+ --font-salutation:'Great Vibes','Marck Script','Segoe Script',cursive;
+ --font-body:'Great Vibes','Marck Script','Segoe Script',cursive;
+ --color-accent:#951022;
+ --color-line:#930f24;
+ --color-ink:#442917;
+ --body-scale:1;
+
+ /*
+  * Временная подложка цвета бумаги (#feefc6), чтобы старый текст на letter_text.jpg
+  * не просвечивал под новым. Когда замените letter_text.jpg на чистый бланк без текста,
+  * можно сменить значение на transparent (или оставить как есть — цвет совпадает с фоном).
+ --text-backdrop:#feefc6;
+ */
+}
+@supports(height:100dvh){:root{
+ --screen:100dvh; --w:min(100vw,150dvh); --h:min(66.6666667vw,100dvh);
+ --paper-w:min(100vw,70.707070707dvh); --paper-h:min(141.428571429vw,100dvh);
+}}
+@media(min-aspect-ratio:4/5){:root{--step:translateY(12%) scale(.76)}}
+@media(min-aspect-ratio:5/4){:root{--step:translateY(17%) scale(.55)}}
+html,body{width:100%;height:100%;padding:0;margin:0;background:#fff1d2}
+body{overflow:hidden;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:100%;height:100%;pointer-events:none}
+#read{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+#library{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}
+#mail{height:var(--screen);width:100%;position:relative;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+#read:focus-visible+#mail::after{content:'';position:absolute;inset:5px;border:3px solid #992224;border-radius:12px;pointer-events:none}
+#read:checked+#mail{cursor:zoom-out}
+.stage{position:relative;width:var(--w);height:var(--h);isolation:isolate}
+.panel,.set,.carrier,.hinge,.side,.still,.drop,.flap,.back,.pocket{position:absolute;inset:0}
+.drop{pointer-events:none;transition:transform .78s var(--ease) .75s}
+#read:checked+#mail .drop{transform:translateY(calc(55vh + var(--h) * 1.65));transition:transform .78s var(--ease) .69s}
+.set,.carrier{transition:transform .48s var(--ease) 1.54s}
+#read:checked+#mail .set{transform:var(--step);transition:transform .48s var(--ease)}
+.back{z-index:1}
+.carrier{z-index:2;pointer-events:none}
+.pocket{z-index:3}
+.flap{z-index:4;transition:z-index 0s linear 1.67s}
+#read:checked+#mail .flap{z-index:0;transition-delay:.42s}
+.flap .set{perspective:calc(var(--w) * 2.4);perspective-origin:50% 50%}
+.hinge{transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(0deg);transition:transform .76s cubic-bezier(.4,.1,.4,1) 1.26s}
+#read:checked+#mail .hinge{transform:rotateX(178deg);transition:transform .76s cubic-bezier(.47,0,.43,1) .06s}
+.side,.page,.lining,.sheet{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.inner{transform:rotateY(180deg)}
+.still{z-index:6;pointer-events:none;transition:opacity .04s 2.02s}
+#read:checked+#mail .still{opacity:0;transition:opacity .04s}
+.book{width:var(--paper-w);height:var(--paper-h);position:absolute;left:50%;top:50%;margin-left:calc(var(--paper-w) * -.5);margin-top:calc(var(--paper-h) * -.5);perspective:calc(var(--paper-h) * 2.6);perspective-origin:50% 40%}
+.paper{position:absolute;height:100%;width:100%;transform-origin:50% 16.6666667%;transform:translateY(33.3333333%) scale(.91);transform-style:preserve-3d;transition:transform .70s var(--ease) .78s}
+#read:checked+#mail .paper{transform:translateY(0%) scale(1);transition-delay:.54s}
+#read:checked+#mail .carrier{animation:raise 1.30s both}
+#read:not(:checked)+#mail .carrier{animation:lower 2.02s both}
+@keyframes raise{0%{transform:none}36.92%{transform:var(--step)}100%{transform:none}}
+@keyframes lower{0%{transform:none}38%{transform:none}76.23%{transform:var(--step)}100%{transform:none}}
+.panel{height:33.33333333%;transform-style:preserve-3d}
+.panel .panel{height:100%;top:100%;transform-origin:50% 0;bottom:auto;transition:transform .64s cubic-bezier(.45,.02,.4,1)}
+.page,.lining{position:absolute;inset:0;transform:translateZ(.2px)}
+.page{overflow:hidden;background:#feefc6}
+.lining{background:#ffefc6;transform:rotateX(180deg) translateZ(.15px);box-shadow:inset 0 0 0 1px #e6b066}
+.panel.second{transform:translateZ(-1px) rotateX(-179.99deg);transition-delay:.36s}
+.panel.third{transform:translateZ(1px) rotateX(179.99deg);transition-delay:.03s}
+#read:checked+#mail .panel .panel{transform:rotateX(0deg)}
+#read:checked+#mail .panel.second{transition-delay:1.04s}
+#read:checked+#mail .panel.third{transition-delay:1.34s}
+.clean{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .03s}
+#read:checked+#mail .clean{opacity:1;transition-delay:1.99s}
+#read:checked+#mail .paper{visibility:hidden;transition:transform .70s var(--ease) .54s,visibility 0s 2.025s}
+
+/* ===== Единый лист письма (фон + динамический текст) ===== */
+.sheet{
+ position:absolute;left:0;top:0;width:100%;height:100%;display:block;
+ background:var(--art) 50% 50%/100% 100% no-repeat;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+.page .sheet{height:300%}
+.page.a .sheet{top:0}
+.page.b .sheet{top:-100%}
+.page.c .sheet{top:-200%}
+
+.letter-main{
+ position:absolute;
+ top:29.5%;bottom:15.2%;left:7.5%;right:7.5%;
+ display:flex;flex-direction:column;
+ text-align:center;
+ background:var(--text-backdrop);
+ padding:calc(var(--paper-w) * .008) calc(var(--paper-w) * .018) 0;
+}
+.letter-salutation{
+ display:flex;align-items:baseline;justify-content:center;
+ gap:calc(var(--paper-w) * .022);
+ padding:0 5.5%;
+ margin-bottom:calc(var(--paper-w) * .018);
+ font-family:var(--font-salutation);
+ color:var(--color-accent);
+ line-height:1;
+ flex-shrink:0;
+}
+.salutation-word{
+ font-size:calc(var(--paper-w) * .075);
+ white-space:nowrap;
+ flex-shrink:0;
+}
+.salutation-line{
+ flex:1;
+ min-width:22%;
+ border-bottom:max(1px, calc(var(--paper-w) * .0024)) solid var(--color-line);
+ text-align:center;
+ padding:0 calc(var(--paper-w) * .015) calc(var(--paper-w) * .005);
+ line-height:.92;
+}
+.salutation-name{
+ font-size:calc(var(--paper-w) * .082);
+ color:var(--color-ink);
+ white-space:nowrap;
+}
+.salutation-mark{
+ font-size:calc(var(--paper-w) * .075);
+ flex-shrink:0;
+}
+
+.letter-body{
+ flex:1;
+ display:flex;flex-direction:column;justify-content:center;
+ gap:calc(var(--paper-w) * .019 * var(--body-scale));
+ font-family:var(--font-body);
+ font-size:calc(var(--paper-w) * .043 * var(--body-scale));
+ line-height:1.18;
+ color:var(--color-ink);
+ overflow:hidden;
+}
+.letter-p{
+ display:block;
+ text-wrap:pretty;
+}
+
+.letter-signature{
+ position:absolute;
+ top:84.8%;bottom:5.4%;left:23.5%;right:23.5%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;
+ background:var(--text-backdrop);
+ font-family:var(--font-salutation);
+ font-size:calc(var(--paper-w) * .058);
+ line-height:1.12;
+ color:var(--color-accent);
+}
+.sig-line{display:block}
+.sig-emoji{
+ font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+ font-size:.72em;
+ vertical-align:baseline;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+ :root{--paper-w:210mm;--paper-h:297mm}
+ html,body,#mail{width:100%;height:auto;overflow:visible;background:white}
+ #read,.drop,.still,.paper{display:none!important}
+ .stage,.carrier,.book,.clean{animation:none!important;position:relative;display:block;opacity:1;inset:auto;margin:0;width:100%;height:auto;aspect-ratio:210/297;transform:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<svg id="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <g id="art">
+  <image width="1536" height="1024" href="letter.jpg"/>
+  <circle cx="1319" cy="600" r="112" fill="#feeabb"/>
+  <image x="1227" y="533.9" width="181" height="124" href="logo.jpg"/>
+ </g>
+ <path id="lip" d="M0 0H1536V42L1521 58C1430 157 1363 226 1290 275L760 659 320 336C205 252 96 151 13 61L0 42Z"/>
+ <path id="seal" d="M938 548C937 580 922 605 909 625C900 647 893 668 870 683C846 697 840 694 814 709Q766 736 711 711Q694 701 681 694C645 683 623 673 616 639C610 600 592 603 588 557C584 524 602 493 616 466Q640 423 675 404C740 359 793 362 838 394C873 421 896 418 919 465Q940 509 938 548Z"/>
+ <clipPath id="lid"><use href="#lip"/><use href="#seal"/></clipPath>
+ <clipPath id="mouth"><path d="M0 42L13 57C96 147 205 247 320 330L762 640 1284 272Q1400 188 1523 49L1536 40V1024H0Z"/></clipPath>
+ <clipPath id="under"><circle cx="764" cy="547" r="181"/></clipPath>
+ <pattern id="candy" width="68" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+ <rect width="68" height="68" fill="#a90d20"/><rect width="34" height="68" fill="#c61b23"/>
+ </pattern>
+ <pattern id="dot" width="84" height="84" patternUnits="userSpaceOnUse">
+ <rect width="84" height="84" fill="#ffe5ab"/>
+ <path fill="#edb45e" d="M42 25Q43.5 40.5 58 42Q43.5 44 42 59Q40 44 26 42Q40 40.5 42 25"/>
+ </pattern>
+</defs>
+</svg>
+
+<input type="checkbox" id="read" aria-label="Открыть или закрыть письмо от Санты" autocomplete="off">
+<label id="mail" for="read" title="Открыть или закрыть письмо">
+ <span class="stage">
+  <span class="drop back"><span class="set">
+   <svg viewBox="0 0 1536 1024"><rect x="7" y="7" width="1522" height="1010" rx="33" fill="url(#candy)" stroke="#b50815" stroke-width="14"/></svg>
+  </span></span>
+  <span class="carrier">
+   <span class="book">
+    <span class="paper" aria-hidden="true">
+     <span class="panel first"><span class="page a"></span>
+      <span class="panel second"><span class="lining"></span><span class="page b"></span>
+       <span class="panel third"><span class="lining"></span><span class="page c"></span></span>
+      </span>
+     </span>
+    </span>
+    <span class="clean" role="region" aria-label="Текст письма"></span>
+   </span>
+  </span>
+  <span class="drop pocket"><span class="set">
+   <svg viewBox="0 0 1536 1024">
+    <g clip-path="url(#mouth)">
+     <use href="#art"/>
+     <g clip-path="url(#under)"><rect x="570" y="350" width="410" height="400" fill="#ffe9b6"/>
+      <path d="M550 627L763 476 975 627V735H550Z" fill="#fff1d4"/>
+      <path d="M550 627L763 476 975 627" stroke="#fd5546" stroke-width="15" fill="none"/>
+     </g>
+    </g>
+   </svg>
+  </span></span>
+  <span class="drop flap"><span class="set"><span class="hinge">
+   <span class="side outer"><svg viewBox="0 0 1536 1024"><g clip-path="url(#lid)"><use href="#art"/></g></svg></span>
+   <span class="side inner"><svg viewBox="0 0 1536 1024"><use href="#lip" fill="url(#dot)" stroke="#bb0c19" stroke-width="12"/><path d="M25 29Q138 160 329 313L761 618 1280 247Q1394 162 1508 30" stroke="#d60016" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="14 16"/></svg></span>
+  </span></span></span>
+  <span class="still"><svg viewBox="0 0 1536 1024"><use href="#art"/></svg></span>
+ </span>
+</label>
+
+<script>
+// ============================================================================
+// НАСТРОЙКИ ПИСЬМА — МЕНЯЙТЕ ТОЛЬКО ЭТОТ БЛОК
+// ============================================================================
+const LETTER_CONFIG = {
+  // Заголовок вкладки браузера
+  pageTitle: 'Письмо от Санты для Анны · AY-UP',
+
+  // Обращение слева от красной линии ("Дорогая", "Дорогой", "Дорогие" и т.д.)
+  salutation: 'Дорогой',
+
+  // Имя получателя (подставляется поверх красной линии)
+  name: 'Иван',
+
+  // Знак препинания в конце обращения
+  punctuation: '!',
+
+  // Абзацы основного текста (каждая строка в кавычках — отдельный абзац)
+  paragraphs: [
+    'Вам пишет Санта-Клаус из заснеженного Рованиеми!',
+    'Знаете, в чём мы с вами похожи? Я стараюсь подобрать для каждого ребёнка тот самый подарок, а вы — занятия по английскому, которых он будет ждать с таким же нетерпением, как Нового года!',
+    'Кому-то веселее учиться в мини-группе, а кому-то спокойнее заниматься один на один с учителем. И как же здорово, что вы умеете почувствовать это даже через экран!',
+    'Спасибо, что для стольких семей знакомство с AY-UP начинается с вашей заботы!',
+    'Пусть в новом году ваше самое заветное «Вот бы…» превратится в счастливое «Сбылось!»'
+  ],
+
+  // Подпись внизу письма (перенос строки через \n)
+  signature: 'С теплом и верой в чудеса,\nваш Санта-Клаус 🎄',
+
+  // Масштаб шрифта основного текста (1 = стандарт; если текст очень длинный, автоподбор сам уменьшит его)
+  bodyFontScale: 1
+};
+// ============================================================================
+
+(function renderLetter(cfg) {
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildSheet() {
+    const sheet = el('span', 'sheet');
+
+    const main = el('span', 'letter-main');
+
+    const sal = el('span', 'letter-salutation');
+    if (cfg.salutation) sal.appendChild(el('span', 'salutation-word', cfg.salutation));
+    const line = el('span', 'salutation-line');
+    line.appendChild(el('span', 'salutation-name', cfg.name || ''));
+    sal.appendChild(line);
+    if (cfg.punctuation) sal.appendChild(el('span', 'salutation-mark', cfg.punctuation));
+    main.appendChild(sal);
+
+    const body = el('span', 'letter-body');
+    (cfg.paragraphs || []).forEach((text) => {
+      body.appendChild(el('span', 'letter-p', text));
+    });
+    main.appendChild(body);
+    sheet.appendChild(main);
+
+    const sig = el('span', 'letter-signature');
+    (cfg.signature || '').split('\n').forEach((lineText) => {
+      const lineSpan = el('span', 'sig-line');
+      const parts = lineText.split(/(🎄)/g);
+      parts.forEach((part) => {
+        if (part === '🎄') {
+          lineSpan.appendChild(el('span', 'sig-emoji', part));
+        } else if (part) {
+          lineSpan.appendChild(document.createTextNode(part));
+        }
+      });
+      sig.appendChild(lineSpan);
+    });
+    sheet.appendChild(sig);
+
+    return sheet;
+  }
+
+  // Обновляем заголовок и accessibility-подписи
+  if (cfg.pageTitle) document.title = cfg.pageTitle;
+  const readInput = document.getElementById('read');
+  if (readInput && cfg.name) {
+    readInput.setAttribute('aria-label', `Открыть или закрыть письмо от Санты (${cfg.name})`);
+  }
+
+  const clean = document.querySelector('.clean');
+  const fullText = [
+    `${cfg.salutation || ''} ${cfg.name || ''}${cfg.punctuation || ''}`.trim(),
+    ...(cfg.paragraphs || []),
+    cfg.signature || ''
+  ].filter(Boolean).join('\n\n');
+  clean.setAttribute('aria-label', fullText);
+
+  // Вставляем единый лист в .clean и клонируем в 3 створки (.page.a, .page.b, .page.c)
+  const masterSheet = buildSheet();
+  clean.replaceChildren(masterSheet);
+  document.querySelectorAll('.page').forEach((page) => {
+    page.replaceChildren(masterSheet.cloneNode(true));
+  });
+
+  // Автоподбор масштаба шрифта, чтобы длинные письма никогда не выходили за рамки
+  const book = document.querySelector('.book');
+  const cleanBody = clean.querySelector('.letter-body');
+  const baseScale = typeof cfg.bodyFontScale === 'number' ? cfg.bodyFontScale : 1;
+
+  function fitBodyText() {
+    if (!book || !cleanBody) return;
+    let scale = baseScale;
+    book.style.setProperty('--body-scale', String(scale));
+    while (cleanBody.scrollHeight > cleanBody.clientHeight + 1 && scale > 0.62) {
+      scale = +(scale - 0.03).toFixed(2);
+      book.style.setProperty('--body-scale', String(scale));
+    }
+  }
+
+  fitBodyText();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitBodyText);
+  }
+  window.addEventListener('resize', fitBodyText);
+})(LETTER_CONFIG);
+</script>
+</body>
+</html>

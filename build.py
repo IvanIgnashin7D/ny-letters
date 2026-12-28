@@ -5,9 +5,7 @@ import string
 from pathlib import Path
 
 # ================= НАСТРОЙКИ =================
-BASE_URL = (
-    "https://ваш-ник.github.io/ny-letters/"  # <-- подставьте ваш адрес GitHub Pages
-)
+BASE_URL = "https://ivanignashin7d.github.io/ny-letters/"  # <-- подставьте ваш адрес GitHub Pages
 
 RECIPIENTS_CSV = Path("data.csv")
 THEMES_JSON = Path("themes.json")

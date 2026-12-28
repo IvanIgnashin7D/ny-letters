@@ -5,7 +5,7 @@
     "admins": {
       "envelope": "images/letter.jpg",
       "paper": "images/theme_admins.PNG",
-      "logo": "logo.jpg",
+      "logo": "images/logo.jpg",
       "accent": "#951022",
       "line": "#930f24",
       "ink": "#442917",
@@ -14,7 +14,7 @@
     "adults": {
       "envelope": "images/letter.jpg",
       "paper": "images/theme_adults.PNG",
-      "logo": "logo.jpg",
+      "logo": "images/logo.jpg",
       "accent": "#1b4965",
       "line": "#1b4965",
       "ink": "#22333b",
@@ -23,7 +23,7 @@
     "children": {
       "envelope": "images/letter.jpg",
       "paper": "images/theme_children.PNG",
-      "logo": "logo.jpg",
+      "logo": "images/logo.jpg",
       "accent": "#1b4965",
       "line": "#1b4965",
       "ink": "#22333b",
@@ -32,7 +32,7 @@
     "teachers": {
       "envelope": "images/letter.jpg",
       "paper": "images/theme_teachers.PNG",
-      "logo": "logo.jpg",
+      "logo": "images/logo.jpg",
       "accent": "#1b4965",
       "line": "#1b4965",
       "ink": "#22333b",
@@ -53,7 +53,7 @@
       "signature": "С теплом,\nваш Санта",
       "bodyFontScale": 1
     },
-    "5gcfow": {
+    "db7rs1": {
       "theme": "adults",
       "salutation": "Дорогой",
       "name": "Дмитрий",
